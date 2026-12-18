@@ -1,0 +1,32 @@
+<?php
+
+return [
+    'parent' => ['key' => 'titan_assets', 'label' => 'Assets', 'route' => 'titan-assets.overview', 'icon' => 'tabler-folders', 'order' => 10],
+    'items' => [
+        ['key' => 'titan_assets_overview', 'label' => 'Overview', 'route' => 'titan-assets.overview', 'icon' => 'tabler-layout-dashboard', 'order' => 1],
+        ['key' => 'titan_assets_register', 'label' => 'Asset Register', 'route' => 'titan-assets.register', 'icon' => 'tabler-briefcase', 'order' => 2],
+        ['key' => 'titan_assets_types', 'label' => 'Asset Types', 'route' => 'titan-assets.asset-types', 'icon' => 'tabler-category', 'order' => 3],
+        ['key' => 'titan_assets_categories', 'label' => 'Asset Categories', 'route' => 'titan-assets.asset-categories', 'icon' => 'tabler-category', 'order' => 4],
+        ['key' => 'crm_tools', 'label' => 'Tools', 'route' => 'titan-assets.tools', 'icon' => 'tabler-tool', 'order' => 5],
+        ['key' => 'crm_equipment', 'label' => 'Equipment', 'route' => 'titan-assets.equipment', 'icon' => 'tabler-components', 'order' => 6],
+        ['key' => 'crm_fleet', 'label' => 'Fleet', 'route' => 'titan-assets.fleet', 'icon' => 'tabler-directions', 'order' => 7],
+        ['key' => 'crm_customer_assets', 'label' => 'Customer Assets', 'route' => 'titan-assets.customer-assets', 'icon' => 'tabler-building', 'order' => 8],
+        ['key' => 'titan_assets_custody', 'label' => 'Custody', 'route' => 'titan-assets.custody', 'icon' => 'tabler-user-check', 'order' => 9],
+        ['key' => 'titan_assets_allocations', 'label' => 'Allocations', 'route' => 'titan-assets.allocations', 'icon' => 'tabler-directions', 'order' => 10],
+        ['key' => 'titan_assets_history', 'label' => 'Asset History', 'route' => 'titan-assets.history', 'icon' => 'tabler-archive', 'order' => 11],
+        ['key' => 'crm_maintenance', 'label' => 'Maintenance', 'route' => 'titan-assets.maintenance', 'icon' => 'tabler-settings', 'order' => 12],
+        ['key' => 'titan_assets_repairs', 'label' => 'Repairs', 'route' => 'titan-assets.repairs', 'icon' => 'tabler-tool', 'order' => 13],
+        ['key' => 'titan_assets_repair_templates', 'label' => 'Repair Templates', 'route' => 'titan-assets.repair-templates', 'icon' => 'tabler-file-text', 'order' => 14],
+        ['key' => 'titan_assets_downtime', 'label' => 'Downtime', 'route' => 'titan-assets.downtime', 'icon' => 'tabler-chart-bar', 'order' => 15],
+        ['key' => 'titan_assets_warranties', 'label' => 'Warranties', 'route' => 'titan-assets.warranties', 'icon' => 'tabler-shield-lock', 'order' => 16],
+        ['key' => 'titan_assets_warranty_profiles', 'label' => 'Warranty Profiles', 'route' => 'titan-assets.warranty-profiles', 'icon' => 'tabler-settings', 'order' => 17],
+        ['key' => 'titan_assets_mileage', 'label' => 'Mileage', 'route' => 'titan-assets.mileage', 'icon' => 'tabler-directions', 'order' => 18],
+        ['key' => 'titan_assets_location_register', 'label' => 'Location Register', 'route' => 'titan-assets.location-register', 'icon' => 'tabler-world', 'order' => 19],
+        ['key' => 'titan_assets_equipment_checks', 'label' => 'Equipment Checks', 'route' => 'titan-assets.equipment-checks', 'icon' => 'tabler-checklist', 'order' => 20],
+        ['key' => 'titan_assets_premises', 'label' => 'Premises Links', 'route' => 'titan-assets.premises', 'icon' => 'tabler-building', 'order' => 21],
+        ['key' => 'titan_assets_lifecycle', 'label' => 'Lifecycle & Valuation', 'route' => 'titan-assets.lifecycle', 'icon' => 'tabler-chart-bar', 'order' => 22],
+        ['key' => 'titan_assets_reports', 'label' => 'Reports', 'route' => 'titan-assets.reports', 'icon' => 'tabler-chart-bar', 'order' => 23],
+        ['key' => 'titan_assets_scan', 'label' => 'QR / Scan', 'route' => 'titan-assets.scan', 'icon' => 'tabler-device-mobile', 'order' => 24],
+        ['key' => 'titan_assets_settings', 'label' => 'Settings', 'route' => 'titan-assets.settings', 'icon' => 'tabler-settings', 'order' => 25],
+    ],
+];

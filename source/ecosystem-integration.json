@@ -1,0 +1,115 @@
+{
+  "schema": "titan.extension.ecosystem-integration.v1",
+  "schema_version": "1.0",
+  "extension": {
+    "key": "titan-assets",
+    "name": "Titan Assets",
+    "version": "0.2.0-alpha.7"
+  },
+  "tenancy": {
+    "canonical_key": "company_id",
+    "fail_closed": true
+  },
+  "coordination": {
+    "workforce_owner": "titan-ai-workforce",
+    "authority_owner": "titan-autonomy",
+    "signals_owner": "titan-signal"
+  },
+  "peers": [
+    "crm",
+    "titan-field",
+    "titan-maps-intelligence",
+    "titan-time-attendance"
+  ],
+  "handoffs": [
+    {
+      "id": "field-to-asset-maintenance",
+      "direction": "inbound",
+      "peer": "titan-field",
+      "consumes": [
+        "work_order_id",
+        "service_location",
+        "completion_evidence"
+      ],
+      "work_types": [
+        "assets.maintenance.schedule"
+      ]
+    },
+    {
+      "id": "assets-to-field-readiness",
+      "direction": "outbound",
+      "peer": "titan-field",
+      "provides": [
+        "asset_availability",
+        "maintenance_due",
+        "custody_state",
+        "fleet_service_due"
+      ],
+      "work_types": [
+        "field.dispatch.review",
+        "field.exception.triage"
+      ]
+    },
+    {
+      "id": "assets-to-maps-location",
+      "direction": "outbound",
+      "peer": "titan-maps-intelligence",
+      "provides": [
+        "asset_location",
+        "custody_location",
+        "fleet_state"
+      ],
+      "purpose": "spatial context only; Maps cannot mutate custody or asset lifecycle"
+    }
+  ],
+  "safe_degradation": {
+    "missing_peer": "mark_degraded_and_continue_with_local_capabilities_only",
+    "missing_provider": "do_not_auto_substitute_without_capability_match_and_policy",
+    "stale_context": "surface_staleness_and_require_refresh_for_high_risk_execution",
+    "offline": "never_increase_authority",
+    "unknown_facts": "never_infer_licence_price_geography_emergency_service_permission_or_authority"
+  },
+  "execution": {
+    "target_domain_owns_mutation": true,
+    "command_gateway_required": true,
+    "receipt_required": true,
+    "provider_provenance_required": true,
+    "idempotency_required": true,
+    "envelope_contract": "resources/contracts/ecosystem-execution-envelope.v1.json",
+    "envelope_schema": "titan.ecosystem.execution-envelope.v1",
+    "cross_extension_idempotency_scope": [
+      "company_id",
+      "target_extension",
+      "work_type",
+      "idempotency_key"
+    ],
+    "correlation_required": true,
+    "causation_required": true,
+    "evidence_references_supported": true,
+    "authority_decision_required": true,
+    "unknown_outcome": "deferred",
+    "duplicate_behavior": "return_original_receipt_without_reexecution"
+  },
+  "causal_context": [
+    "trace_id",
+    "correlation_id",
+    "causation_id",
+    "root_causation_id"
+  ],
+  "recovery": {
+    "contract": "resources/contracts/ecosystem-recovery-reconciliation.v1.json",
+    "schema": "titan.ecosystem.recovery-reconciliation.v1",
+    "retry_preserves_idempotency_key": true,
+    "retry_rechecks_authority": true,
+    "dead_letter_after_max_attempts": true,
+    "dead_letter_preserves_original_envelope": true,
+    "stuck_work_detection": true,
+    "stale_worker_commit_forbidden": true,
+    "partial_success_requires_reconciliation": true,
+    "receipt_domain_state_comparison": true,
+    "repair_via_governed_command_only": true,
+    "unknown_outcome": "attention_required",
+    "workforce_outcome_verification": true,
+    "silent_drop_forbidden": true
+  }
+}

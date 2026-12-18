@@ -1,0 +1,75 @@
+{
+  "schema": "titan-apps-interface-contributions-v1",
+  "owner_extension": "titan-assets",
+  "contributions": [
+    {
+      "contribution_id": "assets.asset.summary",
+      "owner_extension": "titan-assets",
+      "supported_surfaces": [
+        "zero",
+        "go",
+        "hub"
+      ],
+      "variants": [
+        "default"
+      ],
+      "capability_ids": [
+        "assets.read"
+      ],
+      "projection_ids": [
+        "assets.asset.summary.projection.zero",
+        "assets.asset.summary.projection.go",
+        "assets.asset.summary.projection.hub"
+      ],
+      "action_ids": [],
+      "permissions": [
+        "provider_policy_enforced"
+      ],
+      "sensitivity": "confidential",
+      "risk_classification": "provider_governed",
+      "offline_availability": "online_or_cached",
+      "data_freshness": "provider_defined",
+      "fallback_behavior": "asset_unavailable",
+      "authority": "none; actions remain governed capability intent",
+      "projection_by_surface": {
+        "zero": "assets.asset.summary.projection.zero",
+        "go": "assets.asset.summary.projection.go",
+        "hub": "assets.asset.summary.projection.hub"
+      },
+      "company_scope_key": "company_id"
+    },
+    {
+      "contribution_id": "assets.maintenance.status",
+      "owner_extension": "titan-assets",
+      "supported_surfaces": [
+        "zero",
+        "go"
+      ],
+      "variants": [
+        "default"
+      ],
+      "capability_ids": [
+        "assets.maintenance.read"
+      ],
+      "projection_ids": [
+        "assets.maintenance.status.projection.zero",
+        "assets.maintenance.status.projection.go"
+      ],
+      "action_ids": [],
+      "permissions": [
+        "provider_policy_enforced"
+      ],
+      "sensitivity": "internal",
+      "risk_classification": "provider_governed",
+      "offline_availability": "online_or_cached",
+      "data_freshness": "provider_defined",
+      "fallback_behavior": "maintenance_unavailable",
+      "authority": "none; actions remain governed capability intent",
+      "projection_by_surface": {
+        "zero": "assets.maintenance.status.projection.zero",
+        "go": "assets.maintenance.status.projection.go"
+      },
+      "company_scope_key": "company_id"
+    }
+  ]
+}

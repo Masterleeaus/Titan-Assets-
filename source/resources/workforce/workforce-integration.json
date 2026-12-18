@@ -1,0 +1,277 @@
+{
+  "schema": "titan.workforce.extension-integration.v1",
+  "schema_version": "1.0",
+  "provider": {
+    "extension_key": "titan-assets",
+    "extension_name": "Titan Assets",
+    "extension_version": "0.2.0-alpha.7",
+    "provenance_required": true,
+    "provider_pin_required_for_execution": true
+  },
+  "ownership": {
+    "workforce_identity_owner": "titan-ai-workforce",
+    "extension_owns_employees": false,
+    "extension_owns_roles": false,
+    "extension_owns_hierarchy": false,
+    "extension_owns_assignments": false,
+    "extension_owns_work_items": false,
+    "extension_domain_owner": "titan-assets"
+  },
+  "tenancy": {
+    "canonical_key": "company_id",
+    "fail_closed": true
+  },
+  "availability": {
+    "states": [
+      "available",
+      "degraded",
+      "unavailable",
+      "missing_provider",
+      "blocked",
+      "policy_disabled"
+    ],
+    "installed_does_not_imply_available": true,
+    "available_does_not_imply_authorized": true,
+    "provider_removal_preserves_workforce_identity": true
+  },
+  "capabilities": [
+    "assets.dashboard",
+    "assets.register",
+    "assets.crud",
+    "assets.types",
+    "assets.categories",
+    "assets.images",
+    "assets.documents",
+    "assets.tools.custody",
+    "assets.allocations",
+    "assets.allocations.revoke",
+    "assets.history",
+    "assets.equipment",
+    "assets.location_register",
+    "assets.equipment_checks",
+    "assets.fleet",
+    "assets.fleet.status",
+    "assets.mileage",
+    "assets.maintenance",
+    "assets.maintenance.assignment",
+    "assets.maintenance.notifications",
+    "assets.repairs",
+    "assets.repair_templates",
+    "assets.downtime",
+    "assets.warranties",
+    "assets.warranty_profiles",
+    "assets.customer_assets.read",
+    "assets.premises_links",
+    "assets.scan",
+    "assets.scan.issue",
+    "assets.scan.return",
+    "assets.scan.report",
+    "assets.scan.maintenance",
+    "assets.scan.allocate",
+    "assets.scan.revoke",
+    "assets.lifecycle",
+    "assets.write_off",
+    "assets.retire",
+    "assets.sell",
+    "assets.lifecycle_history",
+    "assets.valuation",
+    "assets.depreciation",
+    "assets.reports",
+    "assets.settings",
+    "assets.reference_prefixes",
+    "assets.self_healing_navigation"
+  ],
+  "tools": {
+    "read_operations": [
+      "assets.dashboard",
+      "assets.register",
+      "assets.crud",
+      "assets.types",
+      "assets.categories",
+      "assets.images",
+      "assets.documents",
+      "assets.tools.custody",
+      "assets.allocations",
+      "assets.allocations.revoke",
+      "assets.history",
+      "assets.equipment",
+      "assets.location_register",
+      "assets.equipment_checks",
+      "assets.fleet",
+      "assets.fleet.status",
+      "assets.mileage",
+      "assets.maintenance",
+      "assets.maintenance.notifications",
+      "assets.repairs",
+      "assets.repair_templates",
+      "assets.downtime",
+      "assets.warranties",
+      "assets.warranty_profiles",
+      "assets.customer_assets.read",
+      "assets.scan",
+      "assets.scan.issue",
+      "assets.scan.return",
+      "assets.scan.report",
+      "assets.scan.maintenance",
+      "assets.scan.allocate",
+      "assets.scan.revoke",
+      "assets.lifecycle",
+      "assets.write_off",
+      "assets.retire",
+      "assets.sell",
+      "assets.lifecycle_history",
+      "assets.valuation",
+      "assets.depreciation",
+      "assets.reports",
+      "assets.settings",
+      "assets.reference_prefixes",
+      "assets.self_healing_navigation"
+    ],
+    "commands": [
+      "assets.maintenance.assignment",
+      "assets.premises_links"
+    ],
+    "read_operations_are_non_mutating": true,
+    "commands_require_governed_execution": true,
+    "command_bus_required_for_state_writes": true,
+    "execution_receipt_required": true
+  },
+  "data_sources": [
+    "assets.register",
+    "assets.maintenance",
+    "assets.custody",
+    "assets.fleet"
+  ],
+  "signals": {
+    "emitted": [
+      "assets.asset.changed",
+      "assets.maintenance.due",
+      "assets.custody.changed",
+      "assets.fleet.service_due"
+    ],
+    "consumed": [
+      "field.work_order.changed",
+      "field.completion.recorded",
+      "crm.service_location.changed",
+      "time.entry.changed"
+    ],
+    "signals_are_observations_not_authority": true,
+    "causal_context": [
+      "trace_id",
+      "correlation_id",
+      "causation_id",
+      "root_causation_id"
+    ]
+  },
+  "responsibility_bindings": [
+    "asset-register-stewardship",
+    "maintenance-coordination",
+    "custody-and-allocation",
+    "fleet-service-monitoring"
+  ],
+  "work_types": [
+    "assets.asset.review",
+    "assets.maintenance.schedule",
+    "assets.custody.exception",
+    "assets.fleet.service_due"
+  ],
+  "governance": {
+    "authorization_separate": true,
+    "risk_separate": true,
+    "assurance_separate": true,
+    "autonomy_separate": true,
+    "effective_authority_owner": "titan-autonomy",
+    "offline_never_increases_authority": true,
+    "missing_data_never_infers": [
+      "licence",
+      "price",
+      "geographic_coverage",
+      "emergency_service",
+      "permission",
+      "authority"
+    ]
+  },
+  "evidence_outcomes": {
+    "execution_receipts": true,
+    "provider_provenance": true,
+    "completion_signals": true,
+    "exception_signals": true
+  },
+  "compatibility": {
+    "legacy_role_agent_definitions": "reference_only_not_active_authority_source"
+  },
+  "ecosystem": {
+    "schema": "titan.workforce.ecosystem-handoffs.v1",
+    "coordination_owner": "titan-ai-workforce",
+    "provider_selection_owner": "titan-ai-workforce",
+    "authority_owner": "titan-autonomy",
+    "tenant_key": "company_id",
+    "peer_extensions": [
+      "crm",
+      "titan-field",
+      "titan-maps-intelligence",
+      "titan-time-attendance"
+    ],
+    "handoffs": [
+      {
+        "id": "field-to-asset-maintenance",
+        "direction": "inbound",
+        "peer": "titan-field",
+        "consumes": [
+          "work_order_id",
+          "service_location",
+          "completion_evidence"
+        ],
+        "work_types": [
+          "assets.maintenance.schedule"
+        ]
+      },
+      {
+        "id": "assets-to-field-readiness",
+        "direction": "outbound",
+        "peer": "titan-field",
+        "provides": [
+          "asset_availability",
+          "maintenance_due",
+          "custody_state",
+          "fleet_service_due"
+        ],
+        "work_types": [
+          "field.dispatch.review",
+          "field.exception.triage"
+        ]
+      },
+      {
+        "id": "assets-to-maps-location",
+        "direction": "outbound",
+        "peer": "titan-maps-intelligence",
+        "provides": [
+          "asset_location",
+          "custody_location",
+          "fleet_state"
+        ],
+        "purpose": "spatial context only; Maps cannot mutate custody or asset lifecycle"
+      }
+    ],
+    "rules": {
+      "peer_missing_behavior": "degrade_without_inventing_data_or_authority",
+      "provider_missing_behavior": "preserve_workforce_identity_and_reassign_or_escalate",
+      "signals_are_observations_not_commands": true,
+      "cross_extension_state_writes_require_target_domain_command_gateway": true,
+      "provider_provenance_required": true,
+      "idempotency_required_for_commands": true,
+      "causal_context_required": [
+        "trace_id",
+        "correlation_id",
+        "causation_id",
+        "root_causation_id"
+      ],
+      "cross_extension_requests_require_correlation_and_causation": true,
+      "cross_extension_retries_reuse_idempotency_key": true,
+      "duplicate_execution_returns_original_receipt": true,
+      "provider_provenance_must_be_preserved": true,
+      "unknown_execution_outcome_is_deferred_not_success": true
+    },
+    "execution_envelope_contract": "resources/contracts/ecosystem-execution-envelope.v1.json"
+  }
+}

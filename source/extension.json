@@ -1,0 +1,132 @@
+{
+  "schema": "titan-extension-v1",
+  "slug": "titan-assets",
+  "folder": "TitanAssets",
+  "provider": "App\\Extensions\\TitanAssets\\System\\TitanAssetsServiceProvider",
+  "version": "0.2.0-alpha.8",
+  "requires": {
+    "php": "^8.2",
+    "laravel": "^10.0",
+    "magicai": ">=10.91"
+  },
+  "migrations": true,
+  "uninstall": {
+    "preserve_data": true
+  },
+  "dependencies": [
+    {
+      "slug": "titan-signal",
+      "version": "*"
+    },
+    {
+      "slug": "crm",
+      "version": ">=1.3.0-alpha.17"
+    }
+  ],
+  "optional_dependencies": [
+    {
+      "slug": "titan-ai-workforce",
+      "version": "*"
+    },
+    {
+      "slug": "titan-command-bus",
+      "version": "*"
+    },
+    {
+      "slug": "titan-autonomy",
+      "version": "*"
+    },
+    {
+      "slug": "titan-field",
+      "version": "*"
+    },
+    {
+      "slug": "titan-maps-intelligence",
+      "version": "*"
+    },
+    {
+      "slug": "titan-time-attendance",
+      "version": "*"
+    }
+  ],
+  "integrity": {
+    "CAPABILITIES.json": "2c6f896dcf8c247e30b9ccfbaddb29f824e7bbf11d223be62f3665481d22566b",
+    "System/Domains/Assets/AssetAllocationService.php": "1de7b84bb694e4fc283da651ede96fb93394efb639f06473354eafa66eff1941",
+    "System/Domains/Assets/AssetCategoryService.php": "46a3803c5c2b315fc173cc8f5331f68a829f3949441f9ee6ff19681223fc55a4",
+    "System/Domains/Assets/AssetCompanyContext.php": "f522bbe389c715a46b6d23c8ca3b348aaba4d2bdc2e62a0336bb75641da18779",
+    "System/Domains/Assets/AssetCrudService.php": "fb300637bc3fbc6478648ac409c52bc8b1518b8d6e9cb8889dd55f03ab110a5f",
+    "System/Domains/Assets/AssetDocumentService.php": "c5b01445f5c540fd36d7544b3b7220c06d70bc43375ece10a615732f9c6f8a0b",
+    "System/Domains/Assets/AssetHistoryService.php": "57af98a500d310629d5dcfa18b4d486f4248092419bd438ae6b3d26d3dd9df7c",
+    "System/Domains/Assets/AssetLocationRegisterService.php": "687cfdca708a6d3f26c162cc5d83793c814a2313db98c2e689ad088d5be8cae8",
+    "System/Domains/Assets/AssetMaintenanceNotificationService.php": "d55cf2d3836f70d59e7d21147c4debb5247350cd5604c10ef638a3f15af11c1f",
+    "System/Domains/Assets/AssetMediaService.php": "ba3602a95b53ba5b49df9295f9a8c3a7508176776b65f80d26875e4f8f75d46b",
+    "System/Domains/Assets/AssetQueryService.php": "3c4dce0b0c3e0fef98277a5892132e1845077a165e7ccfc1e05b82c56bc91cb2",
+    "System/Domains/Assets/AssetReferenceGuard.php": "a3199dd6a7106e110c33c6a12ac43ef40c40e84beb0160dcfa44a74d4d84511f",
+    "System/Domains/Assets/AssetRegisterService.php": "9464d0212923761fc11462a5a8b74aad74d9caa9d3e9de190ae04986913f9add",
+    "System/Domains/Assets/AssetSettingsService.php": "3d103d936467a40d8cbc64cf9f2cd39ded27d94f107610b4feb68750335ee4b4",
+    "System/Domains/Assets/AssetTypeService.php": "772e8b607594cad747ddcacaf7c6bc89c8cc8c9689e3ee7d0dbe400afff67d92",
+    "System/Domains/Assets/AssetValuationService.php": "3f278b8489ed8c94bdfaedca8ed7972c8569e39c82e8f170382741e78f2f9358",
+    "System/Domains/Assets/EquipmentCheckService.php": "2695c73c48ec567776761fce830dc51a5b3c8b22d230fad99afebe3c06ad4e9d",
+    "System/Domains/Assets/FleetService.php": "31269023a9cb68377fb7d4c361340e3d71e74b7b1ba60a343808193e028b1fda",
+    "System/Domains/Assets/MaintenanceService.php": "ec93b5e345407472e404f72564574a81b745c008fd2a89ede7e2f2a9f84d3281",
+    "System/Domains/Assets/MileageService.php": "fabc1c2cde49427856b2bafd1f50b692c46b9527aa4ad04883df478a13027fd6",
+    "System/Domains/Assets/PremisesLinkService.php": "62e4bc6c10284856e32dce097c7e482018f45a8d5bb5bb8204482b8ce43b4f12",
+    "System/Domains/Assets/RepairService.php": "888a773f922c59ca31331b8ddd7ec2f3dcd0b841186ed24488aae83356caa2e1",
+    "System/Domains/Assets/RepairTemplateService.php": "f454a144f4a84635d80c0f7bacbf9d84264954ea4825298dbd339e80f8081358",
+    "System/Domains/Assets/ToolCustodyService.php": "eb885f374d206bc61634fc2e1eb61ed7cd5e3301c8a74c2b509214f21741d1ee",
+    "System/Domains/Assets/WarrantyProfileService.php": "b20e823839a1449cabbaa7bceeca905a4505efb317e954c8b8605096d8f07e66",
+    "System/Domains/Assets/WarrantyService.php": "58d650b92c92c9c76d08003ad963683a331f324649a84725208c62fe898d3191",
+    "System/Http/Controllers/AssetAllocationController.php": "f8507926fef735698bc3db18d030d39b83eb5fb1673758d0401207772af8b3ab",
+    "System/Http/Controllers/AssetCategoryController.php": "a85f02f6f745610e512446496548707611072f4948b62f8ab70f916790d0ecc2",
+    "System/Http/Controllers/AssetCrudController.php": "02f8ce071e90ed14e6c9278749fcb4478af8449caa4e971bdb2ddbc67243a13c",
+    "System/Http/Controllers/AssetHistoryController.php": "9ac89d227fd6c16d0f03643c2989ba1716103c05464635daf059112b09de48c1",
+    "System/Http/Controllers/AssetLocationController.php": "27eff2e06509c8d3fdbb1b6573ed2942770e93c044c0b6925ca18977787eb2c7",
+    "System/Http/Controllers/AssetReportsController.php": "cb0ee4af8c25fcfac1d067742ab3bee66f7acbf406718580bc00b390d5032c9e",
+    "System/Http/Controllers/AssetScanController.php": "e833d33888aa284e24b0dec8b1784c17919c706fa070df1970a9f21ca632c1bb",
+    "System/Http/Controllers/AssetSettingsController.php": "0daaf4163eb1ddc32631e92d494d647ef546081227481daefed44675a75f8bb1",
+    "System/Http/Controllers/AssetTypeController.php": "dbe0e641d8e3777acfc4f14b080c1ea50046822dea99e4e08f79fab0b6f97a35",
+    "System/Http/Controllers/AssetsController.php": "aa22d09f039710da0ef746b25b2448b2e8a1b77a09deda3d27c121233ade5c26",
+    "System/Http/Controllers/EquipmentCheckController.php": "61a8704c3f6d9bf5b9ce1c6679e38318cc3251b3a267ddb237ed7d304458730e",
+    "System/Http/Controllers/WarrantyProfileController.php": "77ada5c7bd825e4bbf69b425a36504eb0e9891b3ea4e8996f3a89353a861333c",
+    "System/Integration/EcosystemExecutionEnvelope.php": "1085d1b2ebfbd067a9086a3a9a5c2c80aea3a6f770f35701951e04474728f5c5",
+    "System/Integration/EcosystemOperationalHealthPolicy.php": "b24e2a61e684acf3a9a71c33d4420dd967314f97916df131ff1c80515e38b05c",
+    "System/Integration/EcosystemRecoveryReconciliationPolicy.php": "e12c621075af4e5d2ab563962a2e423a1a0f0898195942d060947dc84a1e37a4",
+    "System/Integrations/Crm/AssetCrmReferenceAuthorityPort.php": "84f8428656552a88639c4af04061d4d37d3233273be7cf9b11a72a85458174d6",
+    "System/Integrations/Crm/CrmAssetReferenceAuthorityAdapter.php": "e6ac5270252f9fd9b94dfda301aca77bae1e864ee70ef4599256c38158cb23f3",
+    "System/Navigation/AssetMenuSelfHealer.php": "05de15f57e7b43410a99a7d5926e65b9184679d51caf8fd4495b4fd9c7fefe87",
+    "System/TitanApps/ProviderInterfaceContributionCatalog.php": "06aef64e3e2fe533d236936408cd720dbe112f71873b1b906cfc3b567b2a9f93",
+    "System/TitanAssetsServiceProvider.php": "f4753391289adbe70c16bff0d7485291b0619c469753bb5070521a31d5079bc8",
+    "WORKFORCE-OWNERSHIP-MIGRATION.json": "12d3943f567685d3475930ea41e18b9c4d37dbf4f7dbc4e4b833b4a2ac6fa2d1",
+    "config/navigation.php": "6281d9ae8e04058b6755dad431c90195f7e2d083adb0e1080fc7f22ba253108b",
+    "database/migrations/2026_08_18_230000_ensure_titan_assets_core_tables.php": "6f3457669159f900c85e703aac01f7332626e24a2bcfeb82b355c1b9e7d2bd9b",
+    "database/migrations/2026_08_18_230100_create_titan_asset_extension_tables.php": "6e9de32d109b320106b6249c4bc5109648fe9293549876913b9f978467b1f8d6",
+    "database/migrations/2026_08_18_233000_expand_titan_assets_full_feature_domain.php": "af67811599bba479f75fb17b8759cd0db71e90240e10da572a9dd23fb7dce86c",
+    "database/migrations/2026_08_18_233100_reconcile_titan_assets_full_menu.php": "fb33eb8393bdcecd115809cd5c356f01da6f162e0454130da8ba17c24dd4a751",
+    "ecosystem-integration.json": "a0cab4929e2a0cb5164fdf629d2559eca28ecf6f1dfc298e62b995ef31f428e7",
+    "extension.manifest.json": "0b67067d40d3cb67dc402faeee1df553bdc3454f064f52dee7398def5e9237fa",
+    "resources/contracts/ecosystem-execution-envelope.v1.json": "9aeeed27be40e07898d2554e19f03d4be002a8cc504f398bddb5492bf2ff6581",
+    "resources/contracts/ecosystem-recovery-reconciliation.v1.json": "00fe0c98c527571569421cb932e943f6d60a59de966f20af63cc8fbeca6dbbdd",
+    "resources/titan-apps/interface-contributions.json": "156bdf2ba7f7f5a9d8dab4fb62e8c2eb813051e22e64fedc402c071a1b4e35a7",
+    "resources/views/assets/forms.blade.php": "1d477aa1547f78e97645cab332e3374f15d8021eefa37d9917c17c39be0f622a",
+    "resources/views/assets/index.blade.php": "b0bec45b6582a5e87424c544ae94e9a0564cb9552bdedf10206df86a527dcfa2",
+    "resources/views/assets/reports.blade.php": "4e10cc17d74751f4a0281bb82cdc75275376dd0bc1d5af87019809d84edf1f38",
+    "resources/views/assets/show.blade.php": "d21e062cad10ee9e09df5bee8ae351449d499652ce636494a6b01d0f1de4f72b",
+    "resources/workforce/ecosystem-integration.json": "5c66b30536daaaff813b928c221e48f16ac60f257fffa40694c4efdbf15f8762",
+    "resources/workforce/workforce-integration.json": "a8e991ba65c9d5e8fdd8757a33cf61c34498e1d8d210804858ad992f68c5d220",
+    "routes/api.php": "118e28b117a6e7112c69e9465b312ba48dc8c61e1f87871c09b70e0ad8dd000c",
+    "routes/web.php": "a6ba7113169fecb8818ad89c824df7df93c87c9f53fbd92f4677b6beed110db4",
+    "tests/Architecture/Agent2Pass10CompanyContextContinuityTest.php": "4438c93eed194a36d68aae2f1d9469f533f6d14af3c51923812907dbde520c37",
+    "tests/Architecture/Agent2Pass11ForeignReferenceGuardTest.php": "7f43dbb7a01c49a63da75e24cb94b7e817bb7b7a0486aef576c60005c098f892",
+    "tests/Architecture/Agent2Pass8CompanyProjectionBoundaryTest.php": "be3b327f71c7747b8abf852c8668dc1658d6f1cd943abd2b01fc3c632e191c0f",
+    "tests/Architecture/Agent2Pass9CompanyScopeContinuityTest.php": "0afed2cb29ba138f9e7380fcc78518c84abe39224a4b916e9f9e02b4a345b05f",
+    "tests/Architecture/TitanAppsConvergenceTest.php": "8a75e4bcea9d96007ce7a3e6d97427f44c4863c848de90211079a6b7891080cb",
+    "tests/EcosystemExecutionEnvelopeContractTest.php": "bdfb278f8953d755fc8635e881d965bdbd954682e722e388275da06cf06b9526",
+    "tests/EcosystemIntegrationContractTest.php": "4608100b1600d9ed427e2d84e01402e2a191587a42c7b32ad2ed7e8bdcf3f13a",
+    "tests/EcosystemOperationalHealthContractTest.php": "e169b27562ffb76486a8475ee21fba44d2afa584a86caa8ec454c67470c898e8",
+    "tests/EcosystemRecoveryReconciliationContractTest.php": "7d48e4be782b8b672b6bf329444614e24bd655f491d0b7a35db159607de81d68",
+    "tests/WorkforceIntegrationContractTest.php": "4fdf720689240ec2f305f11d83d77175cdad857a71986d32af1dd993f5de3e4f",
+    "tests/standalone/verify_feature_parity.py": "3081390eaa0393f02107333743d18651aa89a7589a255e272efcc33c0f0818a8",
+    "tests/standalone/verify_titan_assets_release.py": "cc5c110d06f69de2d68f5423a1c4b703d83978ece292759b96c8fcc84ed7a357",
+    "workforce-integration.json": "a8e991ba65c9d5e8fdd8757a33cf61c34498e1d8d210804858ad992f68c5d220"
+  }
+}

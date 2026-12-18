@@ -1,0 +1,6 @@
+<?php
+
+declare(strict_types=1);
+namespace App\Extensions\TitanAssets\System\Http\Controllers;
+use App\Extensions\TitanAssets\System\Domains\Assets\AssetTypeService;use App\Http\Controllers\Controller;use Illuminate\Http\Request;
+final class AssetTypeController extends Controller{public function __construct(private AssetTypeService $types){}public function store(Request$r){$row=$this->types->create((int)$r->user()->id,$r->validate(['name'=>'required|string|max:120','applies_to'=>'required|in:tool,equipment,vehicle','description'=>'nullable|string','active'=>'nullable|boolean']));return$r->expectsJson()?response()->json($row,201):back()->with('success','Asset type created.');}public function update(Request$r,string$type){$row=$this->types->update((int)$r->user()->id,$type,$r->validate(['name'=>'sometimes|string|max:120','applies_to'=>'sometimes|in:tool,equipment,vehicle','description'=>'nullable|string','active'=>'nullable|boolean']));return$r->expectsJson()?response()->json($row):back()->with('success','Asset type updated.');}public function destroy(Request$r,string$type){$this->types->delete((int)$r->user()->id,$type);return$r->expectsJson()?response()->json(['deleted'=>true]):back()->with('success','Asset type deleted.');}}
